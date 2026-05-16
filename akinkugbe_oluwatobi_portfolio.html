@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akinkugbe Oluwatobi — Data Intelligence & ML Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080C10;
+  --bg2:#0C1118;
+  --bg3:#111820;
+  --bg4:#172030;
+  --a1:#00D4FF;
+  --a2:#FF6B35;
+  --a3:#7B61FF;
+  --text:#E8EDF5;
+  --text2:#7A8899;
+  --text3:#3A4A5A;
+  --border:rgba(0,212,255,0.08);
+  --border2:rgba(0,212,255,0.22);
+  --glass:rgba(0,212,255,0.03);
+  --glow:0 0 30px rgba(0,212,255,0.12);
+  --fd:'Space Grotesk',sans-serif;
+  --fm:'IBM Plex Mono',monospace;
+  --fh:'Bebas Neue',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fd);overflow-x:hidden;cursor:none}
+
+/* cursor */
+#cur{position:fixed;width:8px;height:8px;background:var(--a1);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,width .2s,height .2s;mix-blend-mode:screen}
+#cur-trail{position:fixed;width:28px;height:28px;border:1px solid rgba(0,212,255,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .1s ease-out}
+#progress{position:fixed;top:0;left:0;height:1.5px;background:linear-gradient(90deg,var(--a1),var(--a3),var(--a2));z-index:1000;width:0}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:18px 64px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,12,16,.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--fh);font-size:22px;letter-spacing:2px;color:var(--text);line-height:1}
+.logo em{color:var(--a1);font-style:normal}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-family:var(--fm);font-size:11px;color:var(--text2);text-decoration:none;letter-spacing:.12em;transition:color .2s}
+.nav-links a:hover{color:var(--a1)}
+.nav-btn{font-family:var(--fm);font-size:11px;padding:9px 22px;border:1px solid var(--a1);color:var(--a1);background:transparent;cursor:none;letter-spacing:.1em;text-decoration:none;transition:all .2s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.nav-btn:hover{background:var(--a1);color:#000}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 64px 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:80px 80px;z-index:1}
+.hero-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--a1),transparent);opacity:.3;z-index:2;animation:scan 6s linear infinite}
+@keyframes scan{0%{top:-5%}100%{top:105%}}
+.hero-orb1{position:absolute;top:15%;right:8%;width:500px;height:500px;background:radial-gradient(circle,rgba(0,212,255,.07) 0%,transparent 65%);z-index:1}
+.hero-orb2{position:absolute;bottom:5%;left:0%;width:350px;height:350px;background:radial-gradient(circle,rgba(123,97,255,.06) 0%,transparent 65%);z-index:1}
+#hero-canvas{position:absolute;inset:0;z-index:2}
+.hero-content{position:relative;z-index:10;max-width:1000px}
+.hero-eyebrow{font-family:var(--fm);font-size:11px;color:var(--a1);letter-spacing:.2em;margin-bottom:28px;display:flex;align-items:center;gap:14px;opacity:0;animation:riseIn .6s .15s forwards}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--a1)}
+.hero-eyebrow::after{content:'';flex:0 0 6px;height:6px;background:var(--a1);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hero h1{font-family:var(--fh);font-size:clamp(56px,8vw,108px);line-height:.95;letter-spacing:2px;margin-bottom:32px;opacity:0;animation:riseIn .7s .3s forwards}
+.hero h1 .acc{color:var(--a1);-webkit-text-stroke:0;text-shadow:0 0 40px rgba(0,212,255,.4)}
+.hero h1 .dim{color:var(--text2);font-family:var(--fd);font-size:clamp(20px,2.5vw,32px);font-weight:300;letter-spacing:0;display:block;margin-top:8px}
+.hero-sub{font-size:15px;color:var(--text2);font-weight:300;max-width:580px;line-height:1.8;margin-bottom:44px;opacity:0;animation:riseIn .7s .48s forwards}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:50px;opacity:0;animation:riseIn .7s .58s forwards}
+.htag{font-family:var(--fm);font-size:10px;padding:5px 14px;border:1px solid rgba(0,212,255,.2);color:var(--text2);letter-spacing:.1em;clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:riseIn .7s .7s forwards}
+.btn-a{font-family:var(--fm);font-size:12px;padding:14px 30px;background:var(--a1);color:#000;letter-spacing:.08em;cursor:none;text-decoration:none;transition:all .2s;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-weight:500}
+.btn-a:hover{background:#22e8ff;transform:translateY(-2px)}
+.btn-b{font-family:var(--fm);font-size:12px;padding:14px 30px;background:transparent;color:var(--text);letter-spacing:.08em;cursor:none;text-decoration:none;transition:all .2s;border:1px solid rgba(255,255,255,.15)}
+.btn-b:hover{border-color:var(--a3);color:var(--a3)}
+.btn-c{font-family:var(--fm);font-size:12px;padding:14px 30px;background:transparent;color:var(--a2);letter-spacing:.08em;cursor:none;text-decoration:none;transition:all .2s;border:1px solid rgba(255,107,53,.3)}
+.btn-c:hover{background:rgba(255,107,53,.08)}
+
+.hero-ticker{position:absolute;bottom:0;left:0;right:0;z-index:10;background:rgba(8,12,16,.9);border-top:1px solid var(--border);padding:10px 0;overflow:hidden}
+.ticker-inner{display:flex;gap:0;white-space:nowrap;animation:ticker 30s linear infinite}
+.tick-item{font-family:var(--fm);font-size:10px;color:var(--text2);padding:0 32px;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.tick-item .up{color:#39FF14}.tick-item .dn{color:#FF4444}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:100px 64px}
+.stag{font-family:var(--fm);font-size:10px;color:var(--a1);letter-spacing:.22em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.stag::before{content:'';width:20px;height:1px;background:var(--a1)}
+.stitle{font-family:var(--fh);font-size:clamp(36px,5vw,64px);letter-spacing:1px;line-height:1;margin-bottom:16px}
+.sdesc{font-size:14px;color:var(--text2);max-width:520px;line-height:1.8;margin-bottom:56px}
+
+/* about */
+.about{background:var(--bg2)}
+.about-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.about-txt p{font-size:14px;color:var(--text2);line-height:1.9;margin-bottom:18px}
+.about-txt strong{color:var(--text);font-weight:500}
+.about-data{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:32px}
+.ad-cell{background:var(--bg2);padding:16px 18px}
+.ad-key{font-family:var(--fm);font-size:10px;color:var(--text3);letter-spacing:.1em;margin-bottom:4px}
+.ad-val{font-size:13px;color:var(--text);font-weight:500}
+.about-right{display:flex;flex-direction:column;gap:1px;background:var(--border);padding-top:4px}
+.ab-row{background:var(--bg2);padding:20px 24px;display:flex;align-items:flex-start;gap:14px;transition:background .2s}
+.ab-row:hover{background:var(--bg3)}
+.ab-num{font-family:var(--fh);font-size:28px;color:var(--a1);line-height:1;flex-shrink:0}
+.ab-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.ab-sub{font-size:12px;color:var(--text2)}
+
+/* skills */
+.skills{background:var(--bg)}
+.skills-outer{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border)}
+.sk-col{background:var(--bg);padding:28px 24px}
+.sk-head{font-family:var(--fm);font-size:9px;color:var(--a1);letter-spacing:.18em;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.sk-list{display:flex;flex-direction:column;gap:6px}
+.sk-item{font-size:12px;color:var(--text2);padding:7px 10px;background:var(--bg2);border:1px solid transparent;transition:all .2s;cursor:default;display:flex;align-items:center;gap:8px}
+.sk-item::before{content:'';width:3px;height:3px;background:var(--text3);flex-shrink:0;transition:background .2s}
+.sk-item:hover{border-color:var(--border2);color:var(--text);background:var(--bg3)}
+.sk-item:hover::before{background:var(--a1)}
+.sk-item.star{color:var(--a1);border-color:rgba(0,212,255,.15);background:rgba(0,212,255,.04)}
+.sk-item.star::before{background:var(--a1)}
+
+/* projects */
+.projects{background:var(--bg2)}
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;background:var(--border)}
+.pc{background:var(--bg2);padding:32px;position:relative;transition:background .3s;cursor:none}
+.pc:hover{background:var(--bg3)}
+.pc.span8{grid-column:span 8}
+.pc.span4{grid-column:span 4}
+.pc.span6{grid-column:span 6}
+.pc.span12{grid-column:span 12;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.pc-idx{font-family:var(--fm);font-size:10px;color:var(--a1);letter-spacing:.15em;margin-bottom:16px}
+.pc-title{font-family:var(--fh);font-size:24px;letter-spacing:1px;margin-bottom:12px;line-height:1.1}
+.pc-desc{font-size:12px;color:var(--text2);line-height:1.75;margin-bottom:20px}
+.pc-feats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
+.pf{font-family:var(--fm);font-size:9px;padding:4px 9px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text3);letter-spacing:.05em}
+.pc-stack{display:flex;flex-wrap:wrap;gap:6px}
+.ps{font-family:var(--fm);font-size:9px;padding:4px 10px;background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.18);color:var(--a1);letter-spacing:.05em}
+.pc-arrow{position:absolute;top:18px;right:18px;font-family:var(--fm);font-size:10px;color:var(--a1);opacity:0;transition:opacity .2s;letter-spacing:.1em}
+.pc:hover .pc-arrow{opacity:1}
+.pc-viz{height:160px;background:var(--bg);border:1px solid var(--border);margin-bottom:20px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.pc-viz canvas,.pc-viz svg{width:100%;height:100%}
+
+/* spark chart */
+.mini-chart{display:flex;align-items:flex-end;gap:3px;height:60px;padding:4px}
+.mc-bar{flex:1;background:var(--a1);opacity:.6;transition:opacity .2s;min-width:4px}
+.mc-bar:hover{opacity:1}
+.mc-bar.blue{background:var(--a1)}
+.mc-bar.orange{background:var(--a2)}
+
+/* experience */
+.experience{background:var(--bg)}
+.exp-wrap{display:grid;grid-template-columns:240px 1fr;gap:60px}
+.exp-nav{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.exp-tab{padding:18px 20px;background:var(--bg);font-family:var(--fm);font-size:11px;color:var(--text2);letter-spacing:.08em;cursor:none;transition:all .2s;border-left:2px solid transparent}
+.exp-tab.active,.exp-tab:hover{background:var(--bg2);color:var(--a1);border-left-color:var(--a1)}
+.exp-content{padding-top:4px}
+.exp-period{font-family:var(--fm);font-size:10px;color:var(--a1);letter-spacing:.12em;margin-bottom:10px}
+.exp-role{font-family:var(--fh);font-size:36px;letter-spacing:1px;margin-bottom:4px;line-height:1}
+.exp-co{font-size:13px;color:var(--text2);margin-bottom:24px}
+.exp-points{display:flex;flex-direction:column;gap:10px}
+.ep{font-size:13px;color:var(--text2);line-height:1.7;padding-left:18px;position:relative}
+.ep::before{content:'▸';position:absolute;left:0;color:var(--a1);font-size:10px;top:2px}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.etag{font-family:var(--fm);font-size:9px;padding:4px 10px;background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.15);color:var(--a1);letter-spacing:.06em}
+
+/* data viz */
+.dataviz{background:var(--bg2)}
+.dv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.dv-card{background:var(--bg2);padding:24px}
+.dv-head{font-family:var(--fm);font-size:9px;color:var(--text3);letter-spacing:.14em;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.kpi4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--bg3);padding:14px 12px;border:1px solid var(--border)}
+.kpi-n{font-family:var(--fh);font-size:26px;color:var(--a1);letter-spacing:1px}
+.kpi-n.b2{color:var(--a3)}
+.kpi-l{font-family:var(--fm);font-size:9px;color:var(--text3);margin-top:2px;letter-spacing:.08em}
+.kpi-d{font-family:var(--fm);font-size:9px;color:#39FF14;margin-top:3px}
+.hbar{display:flex;flex-direction:column;gap:7px}
+.hr-row{display:flex;align-items:center;gap:8px}
+.hr-lbl{font-family:var(--fm);font-size:9px;color:var(--text3);min-width:58px;letter-spacing:.04em}
+.hr-track{flex:1;height:3px;background:var(--bg4)}
+.hr-fill{height:100%;background:var(--a1);transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.hr-fill.v2{background:var(--a3)}
+.hr-val{font-family:var(--fm);font-size:9px;color:var(--text2);min-width:30px;text-align:right}
+.donut-area{display:flex;align-items:center;gap:16px}
+.donut-legend{display:flex;flex-direction:column;gap:8px;flex:1}
+.dl-row{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:10px;color:var(--text2)}
+.dl-dot{width:8px;height:8px;flex-shrink:0}
+
+/* certs */
+.certs{background:var(--bg)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.cert{background:var(--bg);padding:28px;transition:background .25s;border-top:2px solid transparent}
+.cert:hover{background:var(--bg2);border-top-color:var(--a1)}
+.cert-ico{width:32px;height:32px;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:18px}
+.cert-name{font-family:var(--fd);font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.3}
+.cert-src{font-family:var(--fm);font-size:10px;color:var(--a1);letter-spacing:.1em;margin-bottom:8px}
+.cert-txt{font-size:12px;color:var(--text3);line-height:1.6}
+
+/* contact */
+.contact{background:var(--bg2)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.form{display:flex;flex-direction:column;gap:14px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fl{font-family:var(--fm);font-size:10px;color:var(--text3);letter-spacing:.12em}
+.fi{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 14px;font-family:var(--fd);font-size:13px;outline:none;transition:border-color .2s;width:100%}
+.fi:focus{border-color:var(--a1)}
+textarea.fi{resize:vertical;min-height:110px}
+.contact-right{display:flex;flex-direction:column;gap:14px;padding-top:56px}
+.ci{display:flex;gap:14px;padding:18px;background:var(--bg3);border:1px solid var(--border);text-decoration:none;transition:border-color .2s;align-items:flex-start}
+.ci:hover{border-color:var(--border2)}
+.ci-icon{width:36px;height:36px;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.ci-lbl{font-family:var(--fm);font-size:9px;color:var(--text3);letter-spacing:.12em}
+.ci-val{font-size:13px;color:var(--text);margin-top:3px}
+
+/* footer */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:32px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.fl-logo{font-family:var(--fh);font-size:20px;letter-spacing:2px}
+.fl-logo em{color:var(--a1);font-style:normal}
+.fl-links{display:flex;gap:24px;list-style:none}
+.fl-links a{font-family:var(--fm);font-size:10px;color:var(--text3);text-decoration:none;letter-spacing:.1em;transition:color .2s}
+.fl-links a:hover{color:var(--text2)}
+.fl-copy{font-family:var(--fm);font-size:10px;color:var(--text3);letter-spacing:.06em}
+
+/* animations */
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:none}
+
+/* mobile */
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  section{padding:64px 20px}
+  .hero{padding:110px 20px 80px}
+  .hero h1{font-size:52px}
+  .about-wrap,.exp-wrap,.contact-wrap{grid-template-columns:1fr;gap:36px}
+  .skills-outer{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:1fr}
+  .pc.span8,.pc.span4,.pc.span6,.pc.span12{grid-column:span 1}
+  .pc.span12{grid-template-columns:1fr}
+  .dv-grid,.cert-grid{grid-template-columns:1fr}
+  footer{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-trail"></div>
+<div id="progress"></div>
+
+<nav>
+  <div class="logo">AO<em>.</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">GET IN TOUCH</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">OPEN TO OPPORTUNITIES · NIGERIA</div>
+    <h1>
+      BUILDING<br>
+      <span class="acc">INTELLIGENT</span><br>
+      SYSTEMS
+      <span class="dim">with Data &amp; Artificial Intelligence</span>
+    </h1>
+    <p class="hero-sub">Transforming complex data into intelligent systems — machine learning pipelines, financial analytics platforms, and AI-driven automation that create measurable business value.</p>
+    <div class="hero-tags">
+      <span class="htag">ML ENGINEER</span>
+      <span class="htag">DATA ANALYST</span>
+      <span class="htag">AUTOMATION BUILDER</span>
+      <span class="htag">FINANCIAL INTELLIGENCE</span>
+      <span class="htag">BI DEVELOPER</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-a">VIEW PROJECTS</a>
+      <a href="#" class="btn-b">DOWNLOAD RESUME</a>
+      <a href="#contact" class="btn-c">CONTACT ME</a>
+    </div>
+  </div>
+
+  <div class="hero-ticker">
+    <div class="ticker-inner">
+      <span class="tick-item">XGBoost AUC <span class="up">97.2%</span></span>
+      <span class="tick-item">R² Score <span class="up">0.91</span></span>
+      <span class="tick-item">Fraud Detection F1 <span class="up">93.0%</span></span>
+      <span class="tick-item">Stock Model RMSE <span class="up">0.82</span></span>
+      <span class="tick-item">Tax Revenue Forecast <span class="up">₦4.8B</span></span>
+      <span class="tick-item">Projects Deployed <span class="up">5+</span></span>
+      <span class="tick-item">Tech Domains <span class="up">8</span></span>
+      <span class="tick-item">XGBoost AUC <span class="up">97.2%</span></span>
+      <span class="tick-item">R² Score <span class="up">0.91</span></span>
+      <span class="tick-item">Fraud Detection F1 <span class="up">93.0%</span></span>
+      <span class="tick-item">Stock Model RMSE <span class="up">0.82</span></span>
+      <span class="tick-item">Tax Revenue Forecast <span class="up">₦4.8B</span></span>
+      <span class="tick-item">Projects Deployed <span class="up">5+</span></span>
+      <span class="tick-item">Tech Domains <span class="up">8</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about rv" id="about">
+  <div class="stag">ABOUT</div>
+  <div class="about-wrap">
+    <div class="about-txt">
+      <h2 class="stitle">Akinkugbe<br>Oluwatobi</h2>
+      <p>I am a <strong>Machine Learning Engineer</strong> and <strong>Data Intelligence Developer</strong> specialising in building end-to-end intelligent systems — from raw data ingestion through predictive modelling to production-grade analytics dashboards.</p>
+      <p>My work spans <strong>fraud detection</strong>, <strong>stock market forecasting</strong>, <strong>financial analytics</strong>, and <strong>AI automation workflows</strong>, using R, Python, and modern ML frameworks to deliver real-world impact on complex datasets.</p>
+      <p>Beyond the technical, I bring a <strong>business-first perspective</strong> shaped by hands-on project management experience — understanding that intelligent systems only create value when they're built to solve the right problems.</p>
+      <div class="about-data">
+        <div class="ad-cell"><div class="ad-key">LOCATION</div><div class="ad-val">Nigeria</div></div>
+        <div class="ad-cell"><div class="ad-key">PRIMARY STACK</div><div class="ad-val">R · Python · SQL</div></div>
+        <div class="ad-cell"><div class="ad-key">FOCUS</div><div class="ad-val">ML · FinTech · BI</div></div>
+        <div class="ad-cell"><div class="ad-key">STATUS</div><div class="ad-val" style="color:var(--a1)">Available</div></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="ab-row"><div class="ab-num">01</div><div><div class="ab-title">Machine Learning Systems</div><div class="ab-sub">XGBoost · Random Forest · Classification · Regression</div></div></div>
+      <div class="ab-row"><div class="ab-num">02</div><div><div class="ab-title">Financial Intelligence</div><div class="ab-sub">Stock prediction · Revenue forecasting · Risk analytics</div></div></div>
+      <div class="ab-row"><div class="ab-num">03</div><div><div class="ab-title">Fraud Detection</div><div class="ab-sub">Anomaly scoring · SMOTE balancing · XGBoost pipelines</div></div></div>
+      <div class="ab-row"><div class="ab-num">04</div><div><div class="ab-title">Data Visualisation & BI</div><div class="ab-sub">Power BI · R Shiny · Tableau · Executive dashboards</div></div></div>
+      <div class="ab-row"><div class="ab-num">05</div><div><div class="ab-title">Automation Engineering</div><div class="ab-sub">Data pipelines · Excel Power Query · Workflow systems</div></div></div>
+      <div class="ab-row"><div class="ab-num">06</div><div><div class="ab-title">Software Engineering</div><div class="ab-sub">Django · REST APIs · Git · Clean code architecture</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills rv" id="skills">
+  <div class="stag">SKILLS</div>
+  <h2 class="stitle">Technical<br>Arsenal</h2>
+  <p class="sdesc">Full-spectrum data engineering competencies across languages, frameworks, analytics tools, and domain specialisations.</p>
+  <div class="skills-outer">
+    <div class="sk-col">
+      <div class="sk-head">PROGRAMMING</div>
+      <div class="sk-list">
+        <div class="sk-item star">R</div>
+        <div class="sk-item star">Python</div>
+        <div class="sk-item star">SQL</div>
+        <div class="sk-item">Django</div>
+        <div class="sk-item">REST APIs</div>
+        <div class="sk-item">Git / GitHub</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">MACHINE LEARNING</div>
+      <div class="sk-list">
+        <div class="sk-item star">XGBoost</div>
+        <div class="sk-item star">Random Forest</div>
+        <div class="sk-item">Time Series</div>
+        <div class="sk-item">Classification</div>
+        <div class="sk-item">Regression</div>
+        <div class="sk-item">Fraud Detection</div>
+        <div class="sk-item">Feature Engineering</div>
+        <div class="sk-item">SMOTE / ROSE</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">DATA ANALYTICS</div>
+      <div class="sk-list">
+        <div class="sk-item star">Excel</div>
+        <div class="sk-item star">Power BI</div>
+        <div class="sk-item">Tableau</div>
+        <div class="sk-item">Statistical Analysis</div>
+        <div class="sk-item">Data Cleaning</div>
+        <div class="sk-item">Visualisation</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">FINANCIAL</div>
+      <div class="sk-list">
+        <div class="sk-item star">Stock Prediction</div>
+        <div class="sk-item">Revenue Forecasting</div>
+        <div class="sk-item">Financial Modeling</div>
+        <div class="sk-item">Risk Analytics</div>
+        <div class="sk-item">Tax Analytics</div>
+      </div>
+    </div>
+    <div class="sk-col">
+      <div class="sk-head">FRONTEND / UI</div>
+      <div class="sk-list">
+        <div class="sk-item star">R Shiny</div>
+        <div class="sk-item">React</div>
+        <div class="sk-item">Tailwind CSS</div>
+        <div class="sk-item">Dashboard Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects rv" id="projects">
+  <div class="stag">PROJECTS</div>
+  <h2 class="stitle">Featured<br>Work</h2>
+  <p class="sdesc">Five end-to-end intelligent systems built from raw data through to deployed analytics platforms.</p>
+  <div class="proj-grid">
+
+    <!-- P1 -->
+    <div class="pc span8">
+      <div class="pc-arrow">↗ OPEN</div>
+      <div class="pc-idx">01 · FINANCIAL ML</div>
+      <div class="pc-viz">
+        <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00D4FF" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 110 C20 108 30 105 50 92 S80 75 100 62 S130 50 150 40 S180 32 200 36 S230 28 250 20 S280 15 300 22 S340 18 380 10 L400 8" stroke="#00D4FF" stroke-width="2" fill="none"/>
+          <path d="M0 110 C20 108 30 105 50 92 S80 75 100 62 S130 50 150 40 S180 32 200 36 S230 28 250 20 S280 15 300 22 S340 18 380 10 L400 8 L400 140 L0 140Z" fill="url(#g1)"/>
+          <path d="M0 115 C20 113 40 110 60 102 S90 93 110 85 S140 78 160 72 S200 68 220 72 S260 65 280 60 S320 55 360 48 L400 45" stroke="#7B61FF" stroke-width="1.5" fill="none" stroke-dasharray="5,3" opacity=".5"/>
+          <!-- grid lines -->
+          <line x1="0" y1="35" x2="400" y2="35" stroke="rgba(0,212,255,.06)" stroke-width="1"/>
+          <line x1="0" y1="70" x2="400" y2="70" stroke="rgba(0,212,255,.06)" stroke-width="1"/>
+          <line x1="0" y1="105" x2="400" y2="105" stroke="rgba(0,212,255,.06)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="pc-title">Stock Market Prediction System</div>
+      <div class="pc-desc">Machine learning-powered stock prediction platform using R that analyses historical market data, forecasts trends using time series models, and generates interactive financial analytics dashboards with XGBoost-driven predictive engines.</div>
+      <div class="pc-feats">
+        <span class="pf">Time Series Forecasting</span><span class="pf">Trend Prediction</span>
+        <span class="pf">Data Pipeline</span><span class="pf">Interactive Dashboard</span>
+        <span class="pf">Financial Visualisations</span>
+      </div>
+      <div class="pc-stack"><span class="ps">R</span><span class="ps">Shiny</span><span class="ps">XGBoost</span><span class="ps">Forecasting</span></div>
+    </div>
+
+    <!-- P2 -->
+    <div class="pc span4">
+      <div class="pc-arrow">↗ OPEN</div>
+      <div class="pc-idx">02 · REGRESSION ML</div>
+      <div class="pc-title">House Price Prediction</div>
+      <div class="pc-desc">Regression-based ML system estimating housing prices from property features with automated preprocessing pipelines and full model evaluation.</div>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:16px;margin-bottom:16px">
+        <div class="hbar">
+          <div class="hr-row"><span class="hr-lbl">RMSE</span><div class="hr-track"><div class="hr-fill" style="width:82%"></div></div><span class="hr-val">0.82</span></div>
+          <div class="hr-row"><span class="hr-lbl">R² SCORE</span><div class="hr-track"><div class="hr-fill" style="width:91%"></div></div><span class="hr-val">0.91</span></div>
+          <div class="hr-row"><span class="hr-lbl">ACCURACY</span><div class="hr-track"><div class="hr-fill" style="width:88%"></div></div><span class="hr-val">88%</span></div>
+          <div class="hr-row"><span class="hr-lbl">F1</span><div class="hr-track"><div class="hr-fill v2" style="width:86%"></div></div><span class="hr-val">0.86</span></div>
+        </div>
+      </div>
+      <div class="pc-feats"><span class="pf">Feature Engineering</span><span class="pf">Preprocessing</span><span class="pf">Evaluation</span></div>
+      <div class="pc-stack"><span class="ps">R</span><span class="ps">Random Forest</span><span class="ps">tidymodels</span></div>
+    </div>
+
+    <!-- P3 -->
+    <div class="pc span4">
+      <div class="pc-arrow">↗ OPEN</div>
+      <div class="pc-idx">03 · FRAUD DETECTION</div>
+      <div class="pc-title">Fraud Detection Engine</div>
+      <div class="pc-desc">Intelligent fraud detection system analysing transactional behaviour, generating risk probability scores, and flagging suspicious activities with real-time prediction logic.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px">
+        <div style="background:var(--bg);padding:12px;border:1px solid var(--border)"><div style="font-family:var(--fh);font-size:26px;color:var(--a1);letter-spacing:1px">97.2%</div><div style="font-family:var(--fm);font-size:9px;color:var(--text3);margin-top:2px">AUC-ROC</div></div>
+        <div style="background:var(--bg);padding:12px;border:1px solid var(--border)"><div style="font-family:var(--fh);font-size:26px;color:var(--a3);letter-spacing:1px">93.0%</div><div style="font-family:var(--fm);font-size:9px;color:var(--text3);margin-top:2px">F1 SCORE</div></div>
+        <div style="background:var(--bg);padding:12px;border:1px solid var(--border)"><div style="font-family:var(--fh);font-size:26px;color:var(--a1);letter-spacing:1px">94.8%</div><div style="font-family:var(--fm);font-size:9px;color:var(--text3);margin-top:2px">PRECISION</div></div>
+        <div style="background:var(--bg);padding:12px;border:1px solid var(--border)"><div style="font-family:var(--fh);font-size:26px;color:var(--a2);letter-spacing:1px">3%</div><div style="font-family:var(--fm);font-size:9px;color:var(--text3);margin-top:2px">FALSE POS</div></div>
+      </div>
+      <div class="pc-stack"><span class="ps">R</span><span class="ps">tidymodels</span><span class="ps">themis</span><span class="ps">XGBoost</span></div>
+    </div>
+
+    <!-- P4 -->
+    <div class="pc span8">
+      <div class="pc-arrow">↗ OPEN</div>
+      <div class="pc-idx">04 · BUSINESS INTELLIGENCE</div>
+      <div class="pc-title">Excel Financial Analytics System</div>
+      <div class="pc-desc">Advanced Excel-based analytical infrastructure for financial reporting, tax analysis, forecasting, and automated BI workflows. Features dynamic dashboards, executive reporting, and Power Query-driven data transformation pipelines.</div>
+      <div class="pc-feats">
+        <span class="pf">Dynamic Dashboards</span><span class="pf">Forecasting Models</span>
+        <span class="pf">Pivot Analysis</span><span class="pf">Automated Reporting</span>
+        <span class="pf">Data Transformation</span><span class="pf">Financial Calculations</span>
+      </div>
+      <div class="pc-stack"><span class="ps">Excel</span><span class="ps">Power Query</span><span class="ps">Pivot Tables</span><span class="ps">Advanced Formulas</span></div>
+    </div>
+
+    <!-- P5 -->
+    <div class="pc span12">
+      <div>
+        <div class="pc-arrow">↗ OPEN</div>
+        <div class="pc-idx">05 · REVENUE INTELLIGENCE</div>
+        <div class="pc-title">Tax Revenue Analytics Dashboard</div>
+        <div class="pc-desc">Government-grade tax performance analytics system evaluating station performance across multiple locations, forecasting revenue trends with time series models, and generating KPI-driven executive dashboards for decision-makers.</div>
+        <div class="pc-feats">
+          <span class="pf">Revenue Forecasting</span><span class="pf">Tax Trend Analysis</span>
+          <span class="pf">KPI Dashboards</span><span class="pf">Executive Reporting</span><span class="pf">Data Visualisation</span>
+        </div>
+        <div class="pc-stack" style="margin-top:8px"><span class="ps">R</span><span class="ps">Excel</span><span class="ps">Power BI</span></div>
+      </div>
+      <div>
+        <div style="font-family:var(--fm);font-size:9px;color:var(--text3);letter-spacing:.1em;margin-bottom:14px">REVENUE PERFORMANCE SAMPLE</div>
+        <div class="kpi4" style="margin-bottom:14px">
+          <div class="kpi"><div class="kpi-n">₦4.8B</div><div class="kpi-l">TOTAL REVENUE</div><div class="kpi-d">↑ 12.4%</div></div>
+          <div class="kpi"><div class="kpi-n b2">94.2%</div><div class="kpi-l">TARGET HIT</div><div class="kpi-d">↑ 3.1%</div></div>
+          <div class="kpi"><div class="kpi-n">18</div><div class="kpi-l">STATIONS</div><div class="kpi-d">→ STABLE</div></div>
+          <div class="kpi"><div class="kpi-n b2">Q3</div><div class="kpi-l">PEAK PERIOD</div><div class="kpi-d">↑ FORECAST</div></div>
+        </div>
+        <div class="hbar">
+          <div class="hr-row"><span class="hr-lbl">Q1 2024</span><div class="hr-track"><div class="hr-fill v2" style="width:65%"></div></div><span class="hr-val">₦1.1B</span></div>
+          <div class="hr-row"><span class="hr-lbl">Q2 2024</span><div class="hr-track"><div class="hr-fill v2" style="width:74%"></div></div><span class="hr-val">₦1.2B</span></div>
+          <div class="hr-row"><span class="hr-lbl">Q3 2024</span><div class="hr-track"><div class="hr-fill" style="width:91%"></div></div><span class="hr-val">₦1.4B</span></div>
+          <div class="hr-row"><span class="hr-lbl">Q4 2024</span><div class="hr-track"><div class="hr-fill v2" style="width:68%"></div></div><span class="hr-val">₦1.1B</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience rv" id="experience">
+  <div class="stag">EXPERIENCE</div>
+  <h2 class="stitle" style="margin-bottom:48px">Career<br>Timeline</h2>
+  <div class="exp-wrap">
+    <div class="exp-nav">
+      <div class="exp-tab active">Hedgecomtech</div>
+      <div class="exp-tab">ML Projects</div>
+      <div class="exp-tab">Analytics Work</div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-period">2021 — PRESENT</div>
+      <div class="exp-role">INVOICE &<br>PROJECT MANAGER</div>
+      <div class="exp-co">Hedgecomtech Nigeria Ltd. · Telecommunications Infrastructure</div>
+      <div class="exp-points">
+        <div class="ep">Managed large-scale telecom infrastructure projects from initiation through delivery, ensuring on-time execution and budget compliance across multiple concurrent engagements.</div>
+        <div class="ep">Oversaw end-to-end operational workflows for field teams and subcontractors, establishing reporting frameworks that increased project transparency and stakeholder visibility significantly.</div>
+        <div class="ep">Managed all project financial documentation including invoicing, cost variance analysis, and financial reporting — building a strong analytical foundation across business operations.</div>
+        <div class="ep">Coordinated cross-functional teams, stakeholder communications, and executive briefings, developing business intelligence skills in parallel with technical ML expertise.</div>
+      </div>
+      <div class="exp-tags">
+        <span class="etag">PROJECT MANAGEMENT</span><span class="etag">FINANCIAL REPORTING</span>
+        <span class="etag">TELECOM INFRA</span><span class="etag">STAKEHOLDER COMMS</span><span class="etag">OPERATIONS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA VIZ -->
+<section class="dataviz rv" id="analytics">
+  <div class="stag">ANALYTICS PLATFORM</div>
+  <h2 class="stitle">Live Data<br>Intelligence</h2>
+  <p class="sdesc">Sample metrics from deployed ML systems demonstrating real-world model performance and business intelligence capabilities.</p>
+  <div class="dv-grid">
+    <div class="dv-card">
+      <div class="dv-head">MODEL PERFORMANCE · FRAUD DETECTION</div>
+      <div class="kpi4">
+        <div class="kpi"><div class="kpi-n">97.2%</div><div class="kpi-l">AUC-ROC</div><div class="kpi-d">↑ EXCELLENT</div></div>
+        <div class="kpi"><div class="kpi-n b2">94.8%</div><div class="kpi-l">PRECISION</div><div class="kpi-d">↑ HIGH</div></div>
+        <div class="kpi"><div class="kpi-n">91.3%</div><div class="kpi-l">RECALL</div><div class="kpi-d">↑ STRONG</div></div>
+        <div class="kpi"><div class="kpi-n b2">93.0%</div><div class="kpi-l">F1 SCORE</div><div class="kpi-d">↑ TOP 5%</div></div>
+      </div>
+    </div>
+    <div class="dv-card">
+      <div class="dv-head">FEATURE IMPORTANCE · STOCK MODEL</div>
+      <div class="hbar">
+        <div class="hr-row"><span class="hr-lbl">VOL_RISK</span><div class="hr-track"><div class="hr-fill" style="width:93%"></div></div><span class="hr-val">0.93</span></div>
+        <div class="hr-row"><span class="hr-lbl">LOG_AMOUNT</span><div class="hr-track"><div class="hr-fill" style="width:85%"></div></div><span class="hr-val">0.85</span></div>
+        <div class="hr-row"><span class="hr-lbl">MOMENTUM</span><div class="hr-track"><div class="hr-fill" style="width:78%"></div></div><span class="hr-val">0.78</span></div>
+        <div class="hr-row"><span class="hr-lbl">RSI_14</span><div class="hr-track"><div class="hr-fill v2" style="width:64%"></div></div><span class="hr-val">0.64</span></div>
+        <div class="hr-row"><span class="hr-lbl">MACD</span><div class="hr-track"><div class="hr-fill v2" style="width:55%"></div></div><span class="hr-val">0.55</span></div>
+      </div>
+    </div>
+    <div class="dv-card">
+      <div class="dv-head">TECH PROFICIENCY INDEX</div>
+      <div class="hbar">
+        <div class="hr-row"><span class="hr-lbl">R</span><div class="hr-track"><div class="hr-fill" style="width:95%"></div></div><span class="hr-val">95%</span></div>
+        <div class="hr-row"><span class="hr-lbl">Excel</span><div class="hr-track"><div class="hr-fill" style="width:92%"></div></div><span class="hr-val">92%</span></div>
+        <div class="hr-row"><span class="hr-lbl">SQL</span><div class="hr-track"><div class="hr-fill" style="width:86%"></div></div><span class="hr-val">86%</span></div>
+        <div class="hr-row"><span class="hr-lbl">Python</span><div class="hr-track"><div class="hr-fill v2" style="width:78%"></div></div><span class="hr-val">78%</span></div>
+        <div class="hr-row"><span class="hr-lbl">Power BI</span><div class="hr-track"><div class="hr-fill v2" style="width:74%"></div></div><span class="hr-val">74%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs rv" id="certifications">
+  <div class="stag">EDUCATION & CREDENTIALS</div>
+  <h2 class="stitle">Learning &<br>Certifications</h2>
+  <div class="cert-grid">
+    <div class="cert"><div class="cert-ico">⚡</div><div class="cert-name">Machine Learning Engineering</div><div class="cert-src">CODING BOOTCAMP</div><div class="cert-txt">Supervised and unsupervised ML, model evaluation, hyperparameter tuning, and production deployment workflows.</div></div>
+    <div class="cert"><div class="cert-ico">📊</div><div class="cert-name">Data Analytics & Visualisation</div><div class="cert-src">ANALYTICS TRAINING</div><div class="cert-txt">Statistical analysis, data cleaning, Power BI dashboard design, and advanced Excel analytics for BI.</div></div>
+    <div class="cert"><div class="cert-ico">🤖</div><div class="cert-name">R Programming for Data Science</div><div class="cert-src">TECHNICAL COURSEWORK</div><div class="cert-txt">Deep dive into the R ecosystem: tidyverse, tidymodels, R Shiny applications, and statistical computing.</div></div>
+    <div class="cert"><div class="cert-ico">💹</div><div class="cert-name">Financial Analytics & Forecasting</div><div class="cert-src">FINTECH SPECIALISATION</div><div class="cert-txt">Time series forecasting, financial modelling, revenue analytics, and quantitative analysis methods.</div></div>
+    <div class="cert"><div class="cert-ico">🔐</div><div class="cert-name">Fraud Detection & Risk Modelling</div><div class="cert-src">ML SPECIALISATION</div><div class="cert-txt">Imbalanced classification, anomaly detection, SMOTE, and XGBoost-based fraud prevention systems.</div></div>
+    <div class="cert"><div class="cert-ico">🏗️</div><div class="cert-name">Python & Django Development</div><div class="cert-src">SOFTWARE ENGINEERING</div><div class="cert-txt">Backend development, REST API design, database integration, and full-stack application architecture.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact rv" id="contact">
+  <div class="stag">CONTACT</div>
+  <div class="contact-wrap">
+    <div>
+      <h2 class="stitle">Let's Build<br>Something Real</h2>
+      <p class="sdesc">Open to ML engineering roles, data analytics contracts, fintech projects, and research collaborations. Reach out — let's talk.</p>
+      <div class="form">
+        <div class="fg"><label class="fl">NAME</label><input type="text" class="fi" placeholder="Your full name"></div>
+        <div class="fg"><label class="fl">EMAIL</label><input type="email" class="fi" placeholder="your@email.com"></div>
+        <div class="fg"><label class="fl">MESSAGE</label><textarea class="fi" placeholder="Tell me about your project or opportunity…"></textarea></div>
+        <button class="btn-a" style="border:none;cursor:none;align-self:flex-start">SEND MESSAGE →</button>
+      </div>
+    </div>
+    <div class="contact-right">
+      <a href="mailto:akinkugbetobi@gmail.com" class="ci">
+        <div class="ci-icon">✉</div>
+        <div><div class="ci-lbl">EMAIL</div><div class="ci-val">akinkugbetobi@gmail.com</div></div>
+      </a>
+      <a href="https://linkedin.com/in/akinkugbe-oluwatobi" target="_blank" class="ci">
+        <div class="ci-icon">in</div>
+        <div><div class="ci-lbl">LINKEDIN</div><div class="ci-val">linkedin.com/in/akinkugbe-oluwatobi</div></div>
+      </a>
+      <a href="#" class="ci">
+        <div class="ci-icon">⌥</div>
+        <div><div class="ci-lbl">GITHUB</div><div class="ci-val">github.com/akinkugbeoluwatobi</div></div>
+      </a>
+      <a href="#" class="ci" style="justify-content:center;border-color:var(--border2)">
+        <div style="font-family:var(--fm);font-size:11px;color:var(--a1);letter-spacing:.12em">↓ DOWNLOAD RESUME</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl-logo">AO<em>.</em></div>
+  <ul class="fl-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="fl-copy">© 2025 AKINKUGBE OLUWATOBI · ML ENGINEER</div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),trail=document.getElementById('cur-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+setInterval(()=>{
+  tx+=(mx-tx)*.1;ty+=(my-ty)*.1;
+  trail.style.left=tx+'px';trail.style.top=ty+'px';
+},12);
+
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,h=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('progress').style.width=(s/h*100)+'%';
+});
+
+// Reveal
+const rvs=document.querySelectorAll('.rv');
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*50)});
+},{threshold:.08});
+rvs.forEach(r=>ro.observe(r));
+
+// Bar animation
+const bars=document.querySelectorAll('.hr-fill');
+const bo=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,w=el.style.width;
+      el.style.width='0%';
+      setTimeout(()=>{el.style.width=w;},150);
+      bo.unobserve(el);
+    }
+  });
+},{threshold:.5});
+bars.forEach(b=>bo.observe(b));
+
+// Hero canvas - node network
+const canvas=document.getElementById('hero-canvas');
+const ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+resize();window.addEventListener('resize',resize);
+const nodes=[];
+for(let i=0;i<70;i++){
+  nodes.push({
+    x:Math.random()*1600,y:Math.random()*900,
+    vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+    r:Math.random()*1.2+.3,
+    col:Math.random()>.55?'#00D4FF':'#7B61FF'
+  });
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  nodes.forEach(n=>{
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<0)n.x=W;if(n.x>W)n.x=0;
+    if(n.y<0)n.y=H;if(n.y>H)n.y=0;
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle=n.col;ctx.globalAlpha=.5;ctx.fill();ctx.globalAlpha=1;
+  });
+  nodes.forEach((n,i)=>{
+    nodes.slice(i+1).forEach(m=>{
+      const d=Math.hypot(n.x-m.x,n.y-m.y);
+      if(d<110){
+        ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);
+        ctx.strokeStyle='#00D4FF';
+        ctx.globalAlpha=(1-d/110)*.07;
+        ctx.lineWidth=.6;ctx.stroke();ctx.globalAlpha=1;
+      }
+    });
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Experience tab switching
+const tabs=document.querySelectorAll('.exp-tab');
+const contents=[
+  {period:'2021 — PRESENT',role:'INVOICE &<br>PROJECT MANAGER',co:'Hedgecomtech Nigeria Ltd. · Telecommunications Infrastructure',points:['Managed large-scale telecom infrastructure projects from initiation through delivery, ensuring on-time execution and budget compliance across multiple concurrent engagements.','Oversaw end-to-end operational workflows for field teams and subcontractors, establishing reporting frameworks that increased project transparency significantly.','Managed all project financial documentation including invoicing, cost variance analysis, and financial reporting.','Coordinated cross-functional teams, stakeholder communications, and executive briefings.'],tags:['PROJECT MANAGEMENT','FINANCIAL REPORTING','TELECOM INFRA','OPERATIONS']},
+  {period:'CONTINUOUS',role:'ML SYSTEMS<br>DEVELOPER',co:'Self-Directed · Machine Learning Projects',points:['Built 5 full-stack ML systems including stock market prediction, fraud detection, and housing price estimation using R and XGBoost with Shiny dashboards.','Developed fraud detection engine with 97.2% AUC-ROC using SMOTE-balanced XGBoost classification on imbalanced transactional datasets.','Implemented time series forecasting pipelines for financial market data with comprehensive feature engineering workflows.'],tags:['R','PYTHON','XGBOOST','SHINY','TIDYMODELS']},
+  {period:'ONGOING',role:'ANALYTICS<br>ARCHITECT',co:'Self-Directed · Business Intelligence Projects',points:['Designed Excel-based financial analytics systems featuring dynamic dashboards, pivot analysis, and automated Power Query reporting pipelines.','Created tax revenue analytics dashboards for multi-station government revenue performance tracking and executive KPI reporting.','Built Power BI dashboards integrating multiple data sources for business intelligence and forecasting visualisations.'],tags:['EXCEL','POWER BI','POWER QUERY','R','TABLEAU']}
+];
+const ec=document.querySelector('.exp-content');
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const c=contents[i];
+    ec.innerHTML=`<div class="exp-period">${c.period}</div><div class="exp-role">${c.role}</div><div class="exp-co">${c.co}</div><div class="exp-points">${c.points.map(p=>`<div class="ep">${p}</div>`).join('')}</div><div class="exp-tags">${c.tags.map(t=>`<span class="etag">${t}</span>`).join('')}</div>`;
+  });
+});
+</script>
+</body>
+</html>
